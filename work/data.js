@@ -678,7 +678,7 @@
       L.forEach(function (i) { out.push('· ' + i.t + '  [' + i.id + ']'); });
       out.push(''); out.push('WIREFRAME TRANG CHỦ (theo khối)');
       ['Header: logo, menu, nút hành động chính', 'Hero: một câu giá trị, một nút', 'Dịch vụ: lưới thẻ, mỗi thẻ trỏ tới một trang', 'Bằng chứng: người thật, số liệu có nguồn', 'Chân trang: email liên hệ'].forEach(function (s) { out.push('· ' + s); });
-      out.push(''); out.push('DESIGN TOKENS'); out.push('color.ink #201E1D · color.bg #F3F2F2 · color.accent #EC3013 (≤5% diện tích)'); out.push('space 4/8/16/24/40 · radius 0 · font sans 16/24');
+      out.push(''); out.push('DESIGN TOKENS'); out.push('color.ink #201E1D · color.bg #F3F2F2 · color.accent #7B1E30 (≤5% diện tích)'); out.push('space 4/8/16/24/40 · radius 0 · font sans 16/24');
       return out.join('\n');
     },
     A7: function (t, ctx) {

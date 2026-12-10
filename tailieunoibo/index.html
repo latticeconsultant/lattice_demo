@@ -11,17 +11,17 @@
 <style>
 :root{
   --bg:#F3F2F2; --bg2:#EAE9E9; --card:#FBFAFA; --ink:#201E1D; --mute:#605D5D; --line:#BAB6B6;
-  --red:#EC3013; --redtx:#AE1800; --redbg:#FBE3DE; --ok:#2E6B4F; --okbg:#DCEBE2; --warn:#8A5A00; --warnbg:#F6E9CC;
+  --red:#7B1E30; --redtx:#6A1626; --redbg:#F6E1E5; --ok:#2E6B4F; --okbg:#DCEBE2; --warn:#8A5A00; --warnbg:#F6E9CC;
   --inv:#F3F2F2;
   --f:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#161514; --bg2:#211F1E; --card:#1C1B1A; --ink:#EDEBEA; --mute:#A8A4A2; --line:#3C3937;
-  --redtx:#FF7A63; --redbg:#3A1A14; --ok:#7CC6A0; --okbg:#16291F; --warn:#E3AE4F; --warnbg:#2E2410; --inv:#161514;
+  --redtx:#D98C99; --red:#C25A6E; --redbg:#341820; --ok:#7CC6A0; --okbg:#16291F; --warn:#E3AE4F; --warnbg:#2E2410; --inv:#161514;
 }}
 :root[data-theme="dark"]{
   --bg:#161514; --bg2:#211F1E; --card:#1C1B1A; --ink:#EDEBEA; --mute:#A8A4A2; --line:#3C3937;
-  --redtx:#FF7A63; --redbg:#3A1A14; --ok:#7CC6A0; --okbg:#16291F; --warn:#E3AE4F; --warnbg:#2E2410; --inv:#161514;
+  --redtx:#D98C99; --red:#C25A6E; --redbg:#341820; --ok:#7CC6A0; --okbg:#16291F; --warn:#E3AE4F; --warnbg:#2E2410; --inv:#161514;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -218,14 +218,15 @@ td b{font-weight:700}
 .plan code{font-family:var(--f);font-size:12px;font-weight:600;background:var(--bg2);padding:1px 5px}
 .board{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border:2px solid var(--ink);margin-top:22px}
 .frame{position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden;background:#0E0D0D}
+/* Bordeaux (10/12/2026): chữ nhấn trên nền tối dùng bordeaux sáng cho đủ tương phản. */
 .paper{position:absolute;inset:0;background:
  radial-gradient(ellipse at 30% 40%,rgba(243,242,242,.95) 0,rgba(200,198,196,.75) 28%,rgba(60,58,57,.9) 62%,#0E0D0D 85%),
  repeating-linear-gradient(115deg,rgba(0,0,0,.10) 0 2px,transparent 2px 38px),
  repeating-linear-gradient(25deg,rgba(0,0,0,.07) 0 1px,transparent 1px 54px)}
-.ann{position:absolute;color:#EC3013;font-stretch:62%;text-transform:uppercase}
+.ann{position:absolute;color:#CF6E81;font-stretch:62%;text-transform:uppercase}
 .ann small{display:block;font-size:clamp(7px,1.1vw,10px);font-weight:700;letter-spacing:.32em;opacity:.9}
-.ann b{display:block;font-size:clamp(15px,2.8vw,30px);font-weight:800;letter-spacing:.14em;line-height:1.05;padding-bottom:5px;border-bottom:2px solid #EC3013}
-.ann i{position:absolute;left:-10px;bottom:-12px;width:2px;height:26px;background:#EC3013}
+.ann b{display:block;font-size:clamp(15px,2.8vw,30px);font-weight:800;letter-spacing:.14em;line-height:1.05;padding-bottom:5px;border-bottom:2px solid #CF6E81}
+.ann i{position:absolute;left:-10px;bottom:-12px;width:2px;height:26px;background:#7B1E30}
 .frame .fl{position:absolute;left:10px;bottom:8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8C8987}
 .spec{display:grid;gap:0;border-left:2px solid var(--ink)}
 .sw{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
@@ -278,7 +279,7 @@ pre.prompt{white-space:pre-wrap;background:var(--bg2);border:1px solid var(--lin
 <div class="wrap">
 <header class="top">
   <div class="mark">
-    <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="6" fill="none"><path d="M50 8 L92 50 L50 92 L8 50 Z"/></g><g fill="var(--bg)" stroke="currentColor" stroke-width="6"><circle cx="50" cy="8" r="7"/><circle cx="92" cy="50" r="7"/><circle cx="50" cy="92" r="7"/><circle cx="8" cy="50" r="7"/></g><circle cx="50" cy="50" r="10" fill="#EC3013"/></svg>
+    <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="6" fill="none"><path d="M50 8 L92 50 L50 92 L8 50 Z"/></g><g fill="var(--bg)" stroke="currentColor" stroke-width="6"><circle cx="50" cy="8" r="7"/><circle cx="92" cy="50" r="7"/><circle cx="50" cy="92" r="7"/><circle cx="8" cy="50" r="7"/></g><circle cx="50" cy="50" r="10" fill="#7B1E30"/></svg>
     <span>LATTICE <small>· chạy thử bộ máy</small></span>
   </div>
   <button class="sangtoi" id="sangtoi" type="button" aria-label="Chuyển chế độ sáng / tối" title="Chuyển chế độ sáng / tối"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3.5 A8.5 8.5 0 0 1 12 20.5 Z" fill="currentColor"></path></svg></button>
@@ -590,7 +591,7 @@ pre.prompt{white-space:pre-wrap;background:var(--bg2);border:1px solid var(--lin
       <span class="fl">Khung mẫu · cách đặt chữ</span>
     </div>
     <div class="spec">
-      <div class="sw"><span style="background:#EC3013"></span><b>Đỏ #EC3013</b>Chỉ cho chữ, đường chú thích, dấu X, nút tâm logo, và một vật nhấn mỗi video. Dưới 5% khung hình.</div>
+      <div class="sw"><span style="background:#7B1E30"></span><b>Đỏ #7B1E30</b>Chỉ cho chữ, đường chú thích, dấu X, nút tâm logo, và một vật nhấn mỗi video. Dưới 5% khung hình.</div>
       <div class="sw"><span style="background:#F3F2F2;border:1px solid var(--line)"></span><b>Trắng giấy #F3F2F2</b>Toàn bộ mô hình. Giấy mờ, cạnh cắt sắc, không hoa văn.</div>
       <div class="sw"><span style="background:#201E1D"></span><b>Đen #201E1D</b>Bóng đổ sâu, nền đêm, khung tối quanh cảnh sáng.</div>
       <div class="sw"><span style="background:linear-gradient(90deg,#F3F2F2,#8C8987,#201E1D)"></span><b>Xám = ánh sáng</b>Không pha màu. Mọi sắc xám đến từ ánh sáng đổ lên giấy.</div>
@@ -628,7 +629,7 @@ pre.prompt{white-space:pre-wrap;background:var(--bg2);border:1px solid var(--lin
     </tbody>
   </table></div>
   <p class="lbl" style="margin-top:14px">Câu lệnh mẫu tạo ảnh</p>
-  <pre class="prompt">Miniature architectural model made entirely of matte white paper and white cardboard, [CẢNH]. Monochrome white and grey, single dramatic side light, deep black shadows, dark vignette, shallow depth of field, macro lens, cinematic still, clean razor-cut edges, no text, no logos, no faces. [ĐỎ: chỉ khi cảnh có vật nhấn] one single object in vivid red (#EC3013): [VẬT].</pre>
+  <pre class="prompt">Miniature architectural model made entirely of matte white paper and white cardboard, [CẢNH]. Monochrome white and grey, single dramatic side light, deep black shadows, dark vignette, shallow depth of field, macro lens, cinematic still, clean razor-cut edges, no text, no logos, no faces. [ĐỎ: chỉ khi cảnh có vật nhấn] one single object in vivid red (#7B1E30): [VẬT].</pre>
 
   <h2>Thứ tự làm</h2>
   <div class="tbl"><table>

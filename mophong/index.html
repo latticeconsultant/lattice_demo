@@ -10,7 +10,7 @@
 <style>
 :root{
   --bg:#F3F2F2; --bg2:#EAE9E9; --card:#FBFAFA; --ink:#201E1D; --mute:#605D5D; --line:#BAB6B6;
-  --red:#EC3013; --redtx:#AE1800; --redbg:#FBE3DE; --ok:#2E6B4F; --okbg:#DCEBE2; --warn:#8A5A00; --warnbg:#F6E9CC;
+  --red:#7B1E30; --redtx:#6A1626; --redbg:#F6E1E5; --ok:#2E6B4F; --okbg:#DCEBE2; --warn:#8A5A00; --warnbg:#F6E9CC;
   --inv:#F3F2F2;
   --f:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   box-sizing:border-box;
@@ -18,11 +18,11 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#161514; --bg2:#211F1E; --card:#1C1B1A; --ink:#EDEBEA; --mute:#A8A4A2; --line:#3C3937;
-  --redtx:#FF7A63; --redbg:#3A1A14; --ok:#7CC6A0; --okbg:#16291F; --warn:#E3AE4F; --warnbg:#2E2410; --inv:#161514;
+  --redtx:#D98C99; --red:#C25A6E; --redbg:#341820; --ok:#7CC6A0; --okbg:#16291F; --warn:#E3AE4F; --warnbg:#2E2410; --inv:#161514;
 }}
 :root[data-theme="dark"]{
   --bg:#161514; --bg2:#211F1E; --card:#1C1B1A; --ink:#EDEBEA; --mute:#A8A4A2; --line:#3C3937;
-  --redtx:#FF7A63; --redbg:#3A1A14; --ok:#7CC6A0; --okbg:#16291F; --warn:#E3AE4F; --warnbg:#2E2410; --inv:#161514;
+  --redtx:#D98C99; --red:#C25A6E; --redbg:#341820; --ok:#7CC6A0; --okbg:#16291F; --warn:#E3AE4F; --warnbg:#2E2410; --inv:#161514;
 }
 *,*::before,*::after{box-sizing:inherit}
 [hidden]{display:none!important}
@@ -431,15 +431,15 @@ body.dev-phone .toast{max-width:360px}
 /* ===== thương mại phân phối: kiến trúc, luồng, người + AI =====
    Khung sơ đồ luôn tối (như một màn hình điều hành), góc vuông, bảng màu LATTICE.
    Hạt trắng là dữ liệu và việc đang chạy, hạt đỏ là ngoại lệ đi tới người. */
-.cv{--c0:#121110;--cb:#181716;--c1:#1D1B1A;--ch:#252220;--c2:#2B2826;--c3:#3A3633;--cl:#4E4946;--ct:#F3F1F0;--ct2:#E2DEDB;--cm:#ABA5A2;--cw:#938D89;--cwire:rgba(243,241,240,.45);--cwred:rgba(236,48,19,.7);--cp:#F3F1F0;--cpg:rgba(255,255,255,.9);--cglow:rgba(243,241,240,.22);--cr:#FF7A63;--cdot:rgba(237,235,234,.08);--ctile:#F3F1F0;--ctb:#F3F1F0;--ctf:#121110;--hd:#F3F1F0;--hdt:#121110;--ckb:#4E4946;
+.cv{--c0:#121110;--cb:#181716;--c1:#1D1B1A;--ch:#252220;--c2:#2B2826;--c3:#3A3633;--cl:#4E4946;--ct:#F3F1F0;--ct2:#E2DEDB;--cm:#ABA5A2;--cw:#938D89;--cwire:rgba(243,241,240,.45);--cwred:rgba(236,48,19,.7);--cp:#F3F1F0;--cpg:rgba(255,255,255,.9);--cglow:rgba(243,241,240,.22);--cr:#D98C99;--cdot:rgba(237,235,234,.08);--ctile:#F3F1F0;--ctb:#F3F1F0;--ctf:#121110;--hd:#F3F1F0;--hdt:#121110;--ckb:#4E4946;
   position:relative;background-color:var(--c0);background-image:radial-gradient(var(--cdot) 1px,transparent 1.3px);background-size:22px 22px;color:var(--ct);border:2px solid var(--ink);padding:22px 46px 18px}
-.cv.light{--c0:#F6F5F4;--cb:#EEECEB;--c1:#FFFFFF;--ch:#ECEAE9;--c2:#F1EFEE;--c3:#E3E0DE;--cl:#9E9894;--ct:#1A1817;--ct2:#2E2B29;--cm:#5E5956;--cw:#6E6864;--cwire:rgba(26,24,23,.42);--cwred:rgba(200,38,12,.7);--cp:#1A1817;--cpg:rgba(26,24,23,.45);--cglow:rgba(26,24,23,.16);--cr:#C02A10;--cdot:rgba(26,24,23,.1);--ctile:#1A1817;--ctb:#1A1817;--ctf:#FFFFFF;--hd:#1A1817;--hdt:#FFFFFF;--ckb:#1A1817}
+.cv.light{--c0:#F6F5F4;--cb:#EEECEB;--c1:#FFFFFF;--ch:#ECEAE9;--c2:#F1EFEE;--c3:#E3E0DE;--cl:#9E9894;--ct:#1A1817;--ct2:#2E2B29;--cm:#5E5956;--cw:#6E6864;--cwire:rgba(26,24,23,.42);--cwred:rgba(200,38,12,.7);--cp:#1A1817;--cpg:rgba(26,24,23,.45);--cglow:rgba(26,24,23,.16);--cr:#9A3044;--cdot:rgba(26,24,23,.1);--ctile:#1A1817;--ctb:#1A1817;--ctf:#FFFFFF;--hd:#1A1817;--hdt:#FFFFFF;--ckb:#1A1817}
 .cv .wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
 .wr{fill:none;stroke:var(--cwire);stroke-width:1.8}
 .wr.dash{stroke-dasharray:4 5}
 .wr.red{stroke:var(--cwred)}
 .pt{fill:var(--cp);filter:drop-shadow(0 0 3px var(--cpg))}
-.pt.red{fill:#FF5A3C;filter:drop-shadow(0 0 4px rgba(236,48,19,.95))}
+.pt.red{fill:#C8637A;filter:drop-shadow(0 0 4px rgba(236,48,19,.95))}
 .wl{fill:var(--cm);font-size:11px;font-weight:700}
 .cvl{position:relative;z-index:1;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cm);margin:24px 0 10px}
 .cv>.cvl:nth-child(2){margin-top:0}
@@ -451,17 +451,17 @@ body.dev-phone .toast{max-width:360px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:6px 14px 14px}
 .g75{display:grid;grid-template-columns:7fr 5fr;gap:28px;position:relative;z-index:1}
 .ck{position:relative;z-index:1;background:var(--c1);border:1.5px solid var(--ckb);transition:border-color .35s,box-shadow .35s}
-.ck:hover,.ck.hot{border-color:#EC3013;box-shadow:0 0 0 1px var(--cglow),0 0 24px var(--cglow)}
+.ck:hover,.ck.hot{border-color:#7B1E30;box-shadow:0 0 0 1px var(--cglow),0 0 24px var(--cglow)}
 .ck-h{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;border-bottom:0;padding:10px 12px 10px 12px;color:var(--hdt);text-align:left;background:var(--hd)}
 button.ck-h:hover .nm{text-decoration:underline;text-underline-offset:3px}
-.ck-h .no{font-size:11px;font-weight:800;color:#fff;background:#EC3013;padding:3px 6px;line-height:1;font-variant-numeric:tabular-nums}
+.ck-h .no{font-size:11px;font-weight:800;color:#fff;background:#7B1E30;padding:3px 6px;line-height:1;font-variant-numeric:tabular-nums}
 .ck-h .nm{flex:1;min-width:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
 .ck-h .ki{width:34px;height:34px;display:grid;place-items:center;border:1.5px solid var(--hdt);background:transparent;color:var(--hdt);flex:none}
 .tis{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:12px 6px;padding:14px 12px 6px}
 .wide>.tis{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
 .ti{display:grid;justify-items:center;align-content:start;gap:6px;background:transparent;border:0;color:var(--ct);padding:2px;min-width:0}
 .ti .tic{width:50px;height:50px;display:grid;place-items:center;background:var(--ctile);border:1.5px solid var(--ctb);color:var(--ctf);transition:border-color .2s,box-shadow .2s,background .2s}
-.ti:hover .tic,.ti:focus-visible .tic{border-color:#EC3013;box-shadow:0 0 14px rgba(236,48,19,.35);background:#EC3013;color:#fff}
+.ti:hover .tic,.ti:focus-visible .tic{border-color:#7B1E30;box-shadow:0 0 14px rgba(236,48,19,.35);background:#7B1E30;color:#fff}
 .ti:focus-visible{outline:none}
 .ti.opt .tic{border-style:dashed;background:transparent;border-color:var(--ct);color:var(--ct)}
 .ti .tl{font-size:11.5px;font-weight:600;line-height:1.25;text-align:center;color:var(--ct2)}
@@ -482,13 +482,13 @@ button.ck-h:hover .nm{text-decoration:underline;text-underline-offset:3px}
 .cvleg span{display:inline-flex;align-items:center;gap:7px}
 .cvleg .rd{color:var(--cr)}
 .pdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ct);box-shadow:0 0 6px var(--cpg)}
-.pdot.red{background:#FF5A3C;box-shadow:0 0 6px #EC3013}
+.pdot.red{background:#C8637A;box-shadow:0 0 6px #7B1E30}
 .ldash{display:inline-block;width:24px;border-top:1.5px dashed var(--cm)}
 .lopt{display:inline-block;width:14px;height:14px;border:1px dashed var(--cm)}
 .ldot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ct)}
 .ldia{display:inline-block;width:9px;height:9px;background:var(--ct);transform:rotate(45deg)}
 .lhand{display:inline-block;width:9px;height:9px;border:1.4px solid var(--ct)}
-.hdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#EC3013;margin-right:7px;vertical-align:1px}
+.hdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7B1E30;margin-right:7px;vertical-align:1px}
 .cvleg .hdot{margin-right:0}
 .rai{display:inline-flex;vertical-align:-2px;margin-left:5px;opacity:.85}
 .chains{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
@@ -522,7 +522,7 @@ button.ck-h:hover .nm{text-decoration:underline;text-underline-offset:3px}
 .tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;background:var(--card);border:1px solid var(--line);padding:14px}
 .tr .tic{grid-row:1/3}
 .trio .tic,.lvt .tic,.stt .tic,.call .tic,.nt .tic{width:46px;height:46px;flex:none;display:grid;place-items:center;background:var(--ink);color:var(--inv)}
-.tr .tic.hu{background:#EC3013;color:#fff}
+.tr .tic.hu{background:#7B1E30;color:#fff}
 .tr b{font-size:15px}
 .tr>span:last-child{font-size:12.5px;color:var(--mute)}
 .trio .op{font-size:26px;font-weight:800}
@@ -612,8 +612,8 @@ button.ck-h:hover .nm{text-decoration:underline;text-underline-offset:3px}
 .bm-mid .bm-gd{justify-items:center;text-align:center}
 .bm-mid .bm-gd .bm-ai{justify-self:stretch;justify-items:center}
 .bm-mid .bm-gd .bm-ai span,.bm-mid .bm-gd .bm-who,.bm-mid .bm-gd .bm-ks>span{justify-content:center}
-.bm-gd:hover,.bm-own:hover,.bm-nlc:hover{border-color:#EC3013}
-.bm-gd.warn{border-color:#EC3013;box-shadow:0 0 0 2px rgba(236,48,19,.35)}
+.bm-gd:hover,.bm-own:hover,.bm-nlc:hover{border-color:#7B1E30}
+.bm-gd.warn{border-color:#7B1E30;box-shadow:0 0 0 2px rgba(236,48,19,.35)}
 .bm-gi{width:36px;height:36px;display:grid;place-items:center;background:var(--ctile);color:var(--ctf)}
 .bm-gd b,.bm-own b{font-size:15px;line-height:1.2}
 .bm-en{font-size:11px;color:var(--cm);margin-top:-3px}
@@ -695,8 +695,8 @@ button.ck-h:hover .nm{text-decoration:underline;text-underline-offset:3px}
 .cv.simp{padding:18px 18px 14px}
 .simp svg.ss{display:block;width:100%;height:auto;overflow:visible}
 .simp .sb,.simp .sn{cursor:pointer}
-.simp .sb:hover rect.bx,.simp .sb:focus-visible rect.bx{stroke:#EC3013}
-.simp .sn:hover circle.nd,.simp .sn:focus-visible circle.nd{stroke:#EC3013}
+.simp .sb:hover rect.bx,.simp .sb:focus-visible rect.bx{stroke:#7B1E30}
+.simp .sn:hover circle.nd,.simp .sn:focus-visible circle.nd{stroke:#7B1E30}
 .simp .sb:focus,.simp .sn:focus{outline:none}
 .simp .cvleg{justify-content:center;text-align:center}
 .simp .xl{fill:none;stroke:var(--cwire);stroke-width:1.2;stroke-dasharray:3 4}
@@ -705,15 +705,15 @@ button.ck-h:hover .nm{text-decoration:underline;text-underline-offset:3px}
 .simp .hv:hover .hl,.simp .hv:focus-visible .hl,.simp .hv.on .hl{opacity:1}
 .simp .hv{cursor:pointer}.simp .hv:focus{outline:none}
 .simp .hv .hz{fill:transparent}
-.simp .hv:hover .rl,.simp .hv:focus-visible .rl,.simp .hv.on .rl{stroke:#EC3013}
+.simp .hv:hover .rl,.simp .hv:focus-visible .rl,.simp .hv.on .rl{stroke:#7B1E30}
 .simp .hl{paint-order:stroke;stroke:var(--c0);stroke-width:6px;stroke-linejoin:round}
 .simp .slang{position:absolute;top:14px;right:14px;z-index:2;display:flex;border:1.5px solid var(--ct)}
 .simp .slang button{height:28px;min-width:40px;padding:0 8px;background:transparent;color:var(--ct);border:0;font:800 11.5px/1 inherit;letter-spacing:.06em;cursor:pointer}
 .simp .slang button[aria-pressed="true"]{background:var(--ct);color:var(--c0)}
 /* thẻ trọng tâm, loại việc, trang cấu hình ngành */
-.ck.core{border:2px solid #EC3013}
-.ck.core .ck-h{background:#EC3013;color:#fff}
-.ck.core .ck-h .no{background:#fff;color:#EC3013}
+.ck.core{border:2px solid #7B1E30}
+.ck.core .ck-h{background:#7B1E30;color:#fff}
+.ck.core .ck-h .no{background:#fff;color:#7B1E30}
 .ck.core .ck-h .ki{background:transparent;border-color:#fff;color:#fff}
 .ck-h .tag{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid currentColor;padding:2px 6px;white-space:nowrap}
 .lo{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;border:1px solid var(--line);padding:0 5px;color:var(--mute)}
@@ -748,7 +748,7 @@ button.ck-h:hover .nm{text-decoration:underline;text-underline-offset:3px}
 .nduo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .nside{display:flex;gap:12px;background:var(--c1);border:1.5px solid var(--cl);padding:12px 14px;color:var(--ct)}
 .nside .tic{width:42px;height:42px;flex:none;display:grid;place-items:center;background:var(--ctile);border:1.5px solid var(--ctb);color:var(--ctf)}
-.nside.hu .tic{background:#EC3013;border-color:#EC3013;color:#fff}
+.nside.hu .tic{background:#7B1E30;border-color:#7B1E30;color:#fff}
 .nside b{font-size:14px}
 .nside p{font-size:13px;color:var(--ct2);margin-top:3px}
 .nkpi{display:flex;flex-wrap:wrap;gap:6px}
@@ -777,7 +777,7 @@ button.ck-h:hover .nm{text-decoration:underline;text-underline-offset:3px}
 .wl1{display:flex;gap:12px;background:var(--c1);border:1.5px solid var(--cl);padding:12px 14px;color:var(--ct)}
 .wl1 .tic{width:42px;height:42px;flex:none;display:grid;place-items:center;background:var(--ctile);border:1.5px solid var(--ctb);color:var(--ctf)}
 .wl1 b{font-size:14px}.wl1 p{font-size:12.5px;color:var(--ct2);margin-top:3px}
-.wbar{display:grid;place-items:center;gap:6px;max-width:150px;text-align:center;border-left:3px solid #EC3013;border-right:3px solid #EC3013;padding:8px 10px;color:var(--cr);font-size:11.5px}
+.wbar{display:grid;place-items:center;gap:6px;max-width:150px;text-align:center;border-left:3px solid #7B1E30;border-right:3px solid #7B1E30;padding:8px 10px;color:var(--cr);font-size:11.5px}
 .rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px 18px}
 .rules div{display:flex;gap:8px;font-size:13px;color:var(--ct2)}
 .rules svg{flex:none;color:var(--ct);margin-top:2px}
@@ -790,10 +790,10 @@ button.ck-h:hover .nm{text-decoration:underline;text-underline-offset:3px}
 .dstep.fc{border:1.5px dashed var(--cm);color:var(--ct2)}
 .dstep.od{border:1.5px solid var(--ct)}
 .cutm{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--cr);padding:0 4px}
-.cutm i{width:10px;height:10px;border-radius:50%;background:#EC3013;box-shadow:0 0 8px #EC3013}
+.cutm i{width:10px;height:10px;border-radius:50%;background:#7B1E30;box-shadow:0 0 8px #7B1E30}
 .lsol{display:inline-block;width:24px;border-top:2px solid var(--ct)}
 .nt2 .tic.kpi{font-size:10.5px;font-weight:800;width:auto;min-width:44px;padding:0 6px}
-@container page (max-width:760px){.wall,.dmrow{grid-template-columns:1fr}.wbar{max-width:none;border:0;border-top:3px solid #EC3013;border-bottom:3px solid #EC3013}}
+@container page (max-width:760px){.wall,.dmrow{grid-template-columns:1fr}.wbar{max-width:none;border:0;border-top:3px solid #7B1E30;border-bottom:3px solid #7B1E30}}
 </style>
 <script src="../assets/dieu-huong.js?v=20261030a" defer></script>
 </head>
@@ -802,7 +802,7 @@ button.ck-h:hover .nm{text-decoration:underline;text-underline-offset:3px}
 <div class="wrap">
 <header class="top">
   <div class="mark">
-    <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="6" fill="none"><path d="M50 8 L92 50 L50 92 L8 50 Z"/></g><g fill="var(--bg)" stroke="currentColor" stroke-width="6"><circle cx="50" cy="8" r="7"/><circle cx="92" cy="50" r="7"/><circle cx="50" cy="92" r="7"/><circle cx="8" cy="50" r="7"/></g><circle cx="50" cy="50" r="10" fill="#EC3013"/></svg>
+    <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="6" fill="none"><path d="M50 8 L92 50 L50 92 L8 50 Z"/></g><g fill="var(--bg)" stroke="currentColor" stroke-width="6"><circle cx="50" cy="8" r="7"/><circle cx="92" cy="50" r="7"/><circle cx="50" cy="92" r="7"/><circle cx="8" cy="50" r="7"/></g><circle cx="50" cy="50" r="10" fill="#7B1E30"/></svg>
     <span>LATTICE Next <small>Cấu trúc doanh nghiệp vận hành cùng AI</small></span>
   </div>
   <div class="hright">
@@ -2346,15 +2346,15 @@ function sPulse(d,o){o=o||{}; if(!motionOK()) return ""; const dur=o.dur||3.2, n
   return s;}
 function sBox(k,x,y,w,h,dark){const K=KH(k), DD=DS[model], tag=DD.core&&DD.core[k], fg=dark?"var(--c0)":"var(--ct)", n=nvOf(k).length, own=ROLE[K.o]||"";
   return `<g class="sb" role="button" tabindex="0" data-khoi="${k}" aria-label="Khối ${esc(K.n)}, ${n} nghiệp vụ"><title>${esc(K.n)}</title>
-    <rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" fill="${dark?"var(--ct)":"var(--c1)"}" stroke="${tag?"#EC3013":"var(--ct)"}" stroke-width="${tag?3:2}"/>
+    <rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" fill="${dark?"var(--ct)":"var(--c1)"}" stroke="${tag?"#7B1E30":"var(--ct)"}" stroke-width="${tag?3:2}"/>
     ${icS(KHI[k],x+14,y+h/2-19,22,fg)}
     <text x="${x+48}" y="${y+h/2-3}" font-size="16" font-weight="800" fill="${fg}">${esc(sT(K.s||K.n))}</text>
-    <circle cx="${x+52}" cy="${y+h/2+15}" r="3.5" fill="#EC3013"/>${ROLE_AI[K.o]?icS("bot",x+60,y+h/2+8,14,fg):""}<text x="${x+(ROLE_AI[K.o]?78:61)}" y="${y+h/2+19}" font-size="11" font-weight="600" fill="${fg}" opacity=".78">${esc(sT(own))}</text>
+    <circle cx="${x+52}" cy="${y+h/2+15}" r="3.5" fill="#7B1E30"/>${ROLE_AI[K.o]?icS("bot",x+60,y+h/2+8,14,fg):""}<text x="${x+(ROLE_AI[K.o]?78:61)}" y="${y+h/2+19}" font-size="11" font-weight="600" fill="${fg}" opacity=".78">${esc(sT(own))}</text>
     <text x="${x+w-14}" y="${y+h/2-3}" text-anchor="end" font-size="18" font-weight="800" fill="${fg}">${n}</text>
     <text x="${x+w-14}" y="${y+h/2+13}" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".08em" fill="${fg}" opacity=".7">${sT("VIỆC")}</text>
 </g>`;}
 function sNode(x,y,attr,name,lines,anc,dx,dy,red){
-  return `<g class="sn" role="button" tabindex="0" ${attr} aria-label="${esc(name)}"><title>${esc(name)}</title><circle class="nd" cx="${x}" cy="${y}" r="13" fill="var(--c0)" stroke="${red?"#EC3013":"var(--ct)"}" stroke-width="3.2"/>${red?`<circle cx="${x}" cy="${y}" r="5" fill="#EC3013"/>`:""}
+  return `<g class="sn" role="button" tabindex="0" ${attr} aria-label="${esc(name)}"><title>${esc(name)}</title><circle class="nd" cx="${x}" cy="${y}" r="13" fill="var(--c0)" stroke="${red?"#7B1E30":"var(--ct)"}" stroke-width="3.2"/>${red?`<circle cx="${x}" cy="${y}" r="5" fill="#7B1E30"/>`:""}
     ${lines.map((t,i)=>`<text x="${x+dx}" y="${y+dy+i*16}" text-anchor="${anc}" font-size="13" font-weight="800" fill="${red?"var(--cr)":"var(--ct)"}">${esc(t)}</text>`).join("")}</g>`;}
 function sExt(x,y,w,t){return `<rect x="${x}" y="${y-17}" width="${w}" height="34" fill="none" stroke="var(--cm)" stroke-dasharray="4 3"/><text x="${x+w/2}" y="${y+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--cm)">${esc(sT(t))}</text>`;}
 const SIMPLE_TB={cl:["Quản trị & Điều hành","Ban điều hành","Mục tiêu – Ngân sách – Chính sách"],ht:["Năng lực hỗ trợ","Bộ phận chuyên môn","Kế toán – Nhân sự – Pháp chế – Hành chính"]};
@@ -2362,7 +2362,7 @@ function cBox(k,x,y,w,h){const K=KH(k), [t,r,sub]=SIMPLE_TB[k].map(sT), c=x+w/2;
   return `<g class="sb" role="button" tabindex="0" data-khoi="${k}" aria-label="Khối ${esc(K.n)}"><title>${esc(K.n)}</title><rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--c1)" stroke="var(--ct)" stroke-width="2.5"/>
     ${icS(KHI[k],c-12,y+12,24,"var(--ct)")}
     <text x="${c}" y="${y+56}" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ct)">${esc(t)}</text>
-    <circle cx="${c-r.length*3.15-9}" cy="${y+71}" r="3.5" fill="#EC3013"/><text x="${c}" y="${y+75}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ct)" opacity=".8">${esc(r)}</text>
+    <circle cx="${c-r.length*3.15-9}" cy="${y+71}" r="3.5" fill="#7B1E30"/><text x="${c}" y="${y+75}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ct)" opacity=".8">${esc(r)}</text>
     <text x="${c}" y="${y+94}" text-anchor="middle" font-size="11" font-weight="700" letter-spacing=".02em" fill="var(--cm)">${esc(sub)}</text></g>`;}
 const sOwn=(x,y,w,h)=>`<g class="sb" role="button" tabindex="0" data-bmtop="1" aria-label="Chủ sở hữu / Hội đồng quản trị"><title>Chủ sở hữu / Hội đồng quản trị</title><rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--c1)" stroke="var(--ct)" stroke-width="1.5" stroke-dasharray="5 3"/>${icS("scale",x+w/2-10,y+9,20,"var(--ct)")}<text x="${x+w/2}" y="${y+h-11}" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ct)">${sT("Chủ sở hữu / Hội đồng quản trị")}</text></g>`;
 /* Một điểm trên trục LATTICE: chữ (hl) chỉ hiện khi rê chuột / chọn / chạm lần đầu. */
@@ -2374,8 +2374,8 @@ function sAxis(cx,cy,R,rc,ra,narrow){const ri=R*.55; let s=`<defs><marker id="sa
   s+=sHub(`data-pf="${pfIdx("fingerprint")}"`,"Luật & Ngưỡng",`<path class="hz rl" d="M${cx} ${cy-ri} L${cx+ri} ${cy} L${cx} ${cy+ri} L${cx-ri} ${cy} Z" stroke="var(--ct)" stroke-width="2.6"/>`,cx,cy-ri-10);
   const a=cy+R-ra-3, b=cy+rc+3, d=`M${cx} ${a} L${cx} ${b}`;
   s+=`<path d="${d}" stroke="var(--ct)" stroke-width="1.6" marker-start="url(#sarw)" marker-end="url(#sarw)"/>`+sPulse(d,{dur:1.8})+sPulse(d,{dur:1.8,rev:true,off:.9});
-  s+=sHub(`data-pf="${pfIdx("database")}"`,"Trung tâm Dữ liệu (gốc)",`<circle cx="${cx}" cy="${cy}" r="${rc}" fill="#EC3013"/>`,cx,cy-rc-12);
-  s+=sHub('data-simex="1"',"Ngoại lệ đến đúng người",`<circle class="nd" cx="${cx}" cy="${cy-R}" r="13" fill="var(--c0)" stroke="#EC3013" stroke-width="3.2"/><circle cx="${cx}" cy="${cy-R}" r="5" fill="#EC3013"/>`,cx,cy-R-22);
+  s+=sHub(`data-pf="${pfIdx("database")}"`,"Trung tâm Dữ liệu (gốc)",`<circle cx="${cx}" cy="${cy}" r="${rc}" fill="#7B1E30"/>`,cx,cy-rc-12);
+  s+=sHub('data-simex="1"',"Ngoại lệ đến đúng người",`<circle class="nd" cx="${cx}" cy="${cy-R}" r="13" fill="var(--c0)" stroke="#7B1E30" stroke-width="3.2"/><circle cx="${cx}" cy="${cy-R}" r="5" fill="#7B1E30"/>`,cx,cy-R-22);
   [cx-R,cx+R].forEach(x=>s+=sHub(`data-pf="${pfIdx("app-window")}"`,"Cổng kết nối",`<circle class="rl" cx="${x}" cy="${cy}" r="13" fill="var(--c0)" stroke="var(--ct)" stroke-width="3.2"/>`,x,cy-24));
   s+=sHub(`data-pf="${pfIdx("workflow")}"`,"Team AI",`<circle class="rl" cx="${cx}" cy="${cy+R}" r="${ra}" fill="var(--c0)" stroke="var(--ct)" stroke-width="3.2"/>${icS("bot",cx-ra*0.6,cy+R-ra*0.6,ra*1.2,"var(--ct)")}`,cx,cy+R+ra+18);
   return s;}
@@ -2594,7 +2594,7 @@ function swim(c){
       (st.k==="chk"?`<path d="M${st.x0} ${st.y0-7} L${st.x0+7} ${st.y0} L${st.x0} ${st.y0+7} L${st.x0-7} ${st.y0} Z" fill="var(--ct)"><title>Điểm kiểm tra hoặc phê duyệt</title></path>`:"")+
       `<rect x="${st.x0+9}" y="${st.y0+9}" width="34" height="34" fill="var(--ctile)" stroke="var(--ctb)" stroke-width="1.5"/>`+icS(ico,st.x0+15,st.y0+15,22,"var(--ctf)")+
       (lv?icS("bot",st.x0+bw-(nguoi?48:34),st.y0+12,13,MUTE)+`<text x="${st.x0+bw-(nguoi?33:19)}" y="${st.y0+23}" font-size="10" font-weight="700" fill="${MUTE}">L${lv}</text>`:"")+
-      (nguoi?`<circle cx="${st.x0+bw-11}" cy="${st.y0+19}" r="4" fill="#EC3013"><title>Có người làm hoặc duyệt</title></circle>`:"")+
+      (nguoi?`<circle cx="${st.x0+bw-11}" cy="${st.y0+19}" r="4" fill="#7B1E30"><title>Có người làm hoặc duyệt</title></circle>`:"")+
       tx(tl,st.x0+10,st.y0+bh-12-(tl.length-1)*15,15,`font-size="12.5" font-weight="800" fill="var(--ct)"`)+`</g>`;
     if(st.x) s+=`<g class="sn" data-step="${st.i}">`+icS("triangle-alert",st.x0+2,st.y0+bh+9,14,"var(--cr)")+`<text x="${st.x0+21}" y="${st.y0+bh+20}" font-size="10.5" font-weight="700" fill="var(--cr)">→ ${esc(ROLE_S[st.to])}</text></g>`;});
   return s+"</svg>";
@@ -2633,15 +2633,15 @@ function exmap(){
     s+=icS(i2,HX+18,yy,16,MUTE)+`<text x="${HX+44}" y="${yy+12.5}" font-size="12" fill="var(--ct)">${esc(t)}</text>`;});
   s+=`<path d="M${BX} ${R0+RH/2} V${rEnd-RH/2}" stroke="var(--cw)" stroke-width="1.4"/>`;
   roles.forEach((r,i)=>{const yy=R0+i*(RH+RG), on=haiR===r;
-    s+=`<path d="M${BX} ${yy+RH/2} H${RX}" stroke="var(--cw)" stroke-width="1.2"/><g class="sn" tabindex="0" role="button" data-role="${r}" aria-pressed="${on}" aria-label="Lọc theo ${esc(ROLE[r])}"><rect class="sb" x="${RX}" y="${yy}" width="${RW}" height="${RH}" fill="${on?"var(--cl)":"var(--c1)"}" stroke="${on?"var(--ct)":"var(--cl)"}"/><circle cx="${RX+13}" cy="${yy+RH/2}" r="4" fill="#EC3013"/><text x="${RX+25}" y="${yy+RH/2+4.5}" font-size="12" font-weight="700" fill="var(--ct)">${esc(ROLE_S[r])}</text>${ROLE_AI[r]?icS("bot",RX+RW-46,yy+RH/2-7,14,"var(--cm)"):""}<text x="${RX+RW-10}" y="${yy+RH/2+4}" text-anchor="end" font-size="10.5" fill="${MUTE}">${cnt(r)}</text></g>`;});
+    s+=`<path d="M${BX} ${yy+RH/2} H${RX}" stroke="var(--cw)" stroke-width="1.2"/><g class="sn" tabindex="0" role="button" data-role="${r}" aria-pressed="${on}" aria-label="Lọc theo ${esc(ROLE[r])}"><rect class="sb" x="${RX}" y="${yy}" width="${RW}" height="${RH}" fill="${on?"var(--cl)":"var(--c1)"}" stroke="${on?"var(--ct)":"var(--cl)"}"/><circle cx="${RX+13}" cy="${yy+RH/2}" r="4" fill="#7B1E30"/><text x="${RX+25}" y="${yy+RH/2+4.5}" font-size="12" font-weight="700" fill="var(--ct)">${esc(ROLE_S[r])}</text>${ROLE_AI[r]?icS("bot",RX+RW-46,yy+RH/2-7,14,"var(--cm)"):""}<text x="${RX+RW-10}" y="${yy+RH/2+4}" text-anchor="end" font-size="10.5" fill="${MUTE}">${cnt(r)}</text></g>`;});
   const CXb=RX+RW+44, CWb=W-CXb-28, CY=mid-40, on=haiR==="ceo";
   s+=wire([[RX+RW,mid],[CXb,mid]],{red:true,dash:true,arrow:"ea",n:1});
-  s+=`<g class="sn" tabindex="0" role="button" data-role="ceo" aria-pressed="${on}" aria-label="Lọc theo Ban điều hành"><rect class="sb" x="${CXb}" y="${CY}" width="${CWb}" height="80" fill="#EC3013" stroke="${on?"var(--ct)":"#EC3013"}" stroke-width="2"/>`+icS("crown",CXb+14,CY+14,18,"#fff")+
+  s+=`<g class="sn" tabindex="0" role="button" data-role="ceo" aria-pressed="${on}" aria-label="Lọc theo Ban điều hành"><rect class="sb" x="${CXb}" y="${CY}" width="${CWb}" height="80" fill="#7B1E30" stroke="${on?"var(--ct)":"#7B1E30"}" stroke-width="2"/>`+icS("crown",CXb+14,CY+14,18,"#fff")+
     `<text x="${CXb+40}" y="${CY+28}" font-size="13.5" font-weight="800" fill="#fff">Ban điều hành</text><text x="${CXb+14}" y="${CY+52}" font-size="10.5" font-weight="600" fill="#fff">Vượt quyền vai: giám đốc, rồi CEO</text><text x="${CXb+14}" y="${CY+67}" font-size="10.5" fill="#fff" opacity=".85">${cnt("ceo")} nghiệp vụ chuyển thẳng</text></g>`;
   // nút giải thích trên hai mũi tên: chữ không vừa khe hẹp nên bấm mới mở
   const ibtn=(k,x,ico,bg,fg,lb)=>`<g class="sn ib" tabindex="0" role="button" data-exinfo="${k}" aria-label="${lb}"><title>${lb}</title><rect class="sb" x="${x-16}" y="${mid-16}" width="32" height="32" fill="${bg}" stroke="${bg==="var(--c1)"?"var(--ct)":bg}" stroke-width="1.8"/>`+icS(ico,x-9,mid-9,18,fg)+`</g>`;
   s+=ibtn("in",(LX+LWd+HX)/2,"triangle-alert","var(--c1)","var(--ct)","Khi nào AI chuyển việc cho người");
-  s+=ibtn("out",(HX+HW+BX)/2,"user","#EC3013","#fff","Ngoại lệ đến đúng người có thẩm quyền");
+  s+=ibtn("out",(HX+HW+BX)/2,"user","#7B1E30","#fff","Ngoại lệ đến đúng người có thẩm quyền");
   return s+"</svg>";
 }
 function exInfoHTML(k){
@@ -2650,7 +2650,7 @@ function exInfoHTML(k){
    <h3>Bốn trường hợp</h3><ul>${DS[model].exIn.map(([a,b])=>`<li><b>${a}</b>: ${b}</li>`).join("")}</ul>
    <h3>Theo mức AI</h3><p><b>L1</b> người làm nên không phát sinh ngoại lệ. <b>L2</b> mọi đầu ra chờ người duyệt. <b>L3</b> AI tự làm, chỉ chuyển những việc vượt ngưỡng.</p>`;
   const rows=ROLE_ORDER.concat(["ceo"]).map(r=>{const l=NV.filter(n=>n.to===r);return l.length?`<tr><td>${rmk(r)}</td><td class="c num">${l.length}</td><td>${esc(l[0].x)}</td></tr>`:"";}).join("");
-  return `<div class="dhd"><span class="dic" style="background:#EC3013;color:#fff">${ic("user",26)}</span><div><span class="lbl">Phê duyệt &amp; xử lý ngoại lệ</span><h2 id="d-title">Đến đúng người có thẩm quyền</h2><p class="en">Không dồn mọi việc lên CEO</p></div></div>
+  return `<div class="dhd"><span class="dic" style="background:#7B1E30;color:#fff">${ic("user",26)}</span><div><span class="lbl">Phê duyệt &amp; xử lý ngoại lệ</span><h2 id="d-title">Đến đúng người có thẩm quyền</h2><p class="en">Không dồn mọi việc lên CEO</p></div></div>
    <div class="latx">Mỗi nghiệp vụ ghi sẵn ngoại lệ chuyển cho vai nào. Hệ thống điều phối gửi thẳng tới vai đó, đặt thời hạn xử lý và lưu lại quyết định. Việc vượt quyền vai lên giám đốc phụ trách; Ban điều hành (CEO) chỉ nhận việc vượt quyền giám đốc hoặc ảnh hưởng trọng yếu.</div>
    <h3>Vai nhận ngoại lệ</h3><div class="tbl" style="border:0"><table style="min-width:0"><thead><tr><th>Vai</th><th class="c">Nghiệp vụ</th><th>Ví dụ</th></tr></thead><tbody>${rows}</tbody></table></div>
    <h3>Vai có thể là người, có thể là AI</h3><p>Vai có biểu tượng ${ic("bot",14)} giao được cho AI: ${Object.keys(ROLE_AI).map(r=>esc(ROLE[r])).join(", ")}. Khi AI giữ vai, AI chỉ quyết trong luật và ngưỡng của vai; việc vượt quyền vai chuyển lên giám đốc phụ trách, rồi Ban điều hành. Các vai còn lại luôn là người.</p>

@@ -17,20 +17,20 @@
 :root{
   --paper:#fff1e5; --panel:#f7e5d4; --band:#f2dfce;
   --ink:#33302e; --mute:#5e5955; --rule:#c2b5a9; --line:#33302e;
-  --red:#ec3013; --red-ink:#ae1800; --red-soft:#ffe0d9;
-  --ok:#2f6b3a; --ok-soft:#dcebd9; --bad:#ae1800; --bad-soft:#ffe0d9;
+  --red:#7b1e30; --red-ink:#6a1626; --red-soft:#f5dde1;
+  --ok:#2f6b3a; --ok-soft:#dcebd9; --bad:#6a1626; --bad-soft:#f5dde1;
   --f:'Archivo', 'Helvetica Neue', Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#1e1b19; --panel:#27231f; --band:#2f2a26;
   --ink:#f1e4d6; --mute:#b5a99c; --rule:#4f4945; --line:#e9dccd;
-  --red:#ff563c; --red-ink:#ff8a75; --red-soft:#4d170e;
-  --ok:#8fcf98; --ok-soft:#1f3322; --bad:#ff8a75; --bad-soft:#4d170e; color-scheme:dark}}
+  --red:#c2566a; --red-ink:#d98c99; --red-soft:#36101a;
+  --ok:#8fcf98; --ok-soft:#1f3322; --bad:#d98c99; --bad-soft:#36101a; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#1e1b19; --panel:#27231f; --band:#2f2a26;
   --ink:#f1e4d6; --mute:#b5a99c; --rule:#4f4945; --line:#e9dccd;
-  --red:#ff563c; --red-ink:#ff8a75; --red-soft:#4d170e;
-  --ok:#8fcf98; --ok-soft:#1f3322; --bad:#ff8a75; --bad-soft:#4d170e; color-scheme:dark}
+  --red:#c2566a; --red-ink:#d98c99; --red-soft:#36101a;
+  --ok:#8fcf98; --ok-soft:#1f3322; --bad:#d98c99; --bad-soft:#36101a; color-scheme:dark}
 
 *{box-sizing:border-box}
 html,body{background:var(--paper);color:var(--ink)}
@@ -228,9 +228,9 @@ input[type=number],input[type=text],textarea,select{font:inherit;color:var(--ink
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ===== v2: màu theo chương trình · chặng học · sơ đồ trực quan · luyện tập ===== */
-:root{ --c-qt:#25467F; --c-ai:#2f6fd0; --c-lt:#ec3013; --c:var(--ink); }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){ --c-qt:#93b3ec; --c-ai:#80b3ff; --c-lt:#ff6a52; }}
-:root[data-theme="dark"]{ --c-qt:#93b3ec; --c-ai:#80b3ff; --c-lt:#ff6a52; }
+:root{ --c-qt:#25467F; --c-ai:#2f6fd0; --c-lt:#7b1e30; --c:var(--ink); }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){ --c-qt:#93b3ec; --c-ai:#80b3ff; --c-lt:#cf6e81; }}
+:root[data-theme="dark"]{ --c-qt:#93b3ec; --c-ai:#80b3ff; --c-lt:#cf6e81; }
 [data-prog="qt"]{--c:var(--c-qt)} [data-prog="ai"]{--c:var(--c-ai)} [data-prog="lt"]{--c:var(--c-lt)}
 [data-prog]{--c-soft:color-mix(in srgb,var(--c) 10%,var(--paper));--c-mid:color-mix(in srgb,var(--c) 28%,var(--paper))}
 

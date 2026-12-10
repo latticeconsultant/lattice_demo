@@ -32,7 +32,7 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, 'brand', 'logo', 'favicon')
 
-DO = (236, 48, 19)          # #EC3013 — đỏ tín hiệu
+DO = (123, 30, 48)          # #7B1E30 — bordeaux (đổi từ đỏ tín hiệu 10/12/2026)
 TRANG = (255, 255, 255)
 NET_KHUNG = 150             # độ đậm khung và trục (0–255); bản gốc là 89 (~.35)
 TY_LE = 0.80                # dấu hiệu chiếm 80% khung, chừa lề cho iOS bo góc

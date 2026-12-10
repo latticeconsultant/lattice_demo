@@ -80,7 +80,7 @@
   function clip(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
   function lastResult(x) { for (var i = x.thr.length - 1; i >= 0; i--) if (x.thr[i].k === 'result') return x.thr[i]; return null; }
 
-  var MARK = '<svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 L92 50 L50 92 L8 50 Z M50 8 L50 92 M8 50 L92 50" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/><circle cx="50" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="92" cy="50" r="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="92" r="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="8" cy="50" r="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="10" fill="#EC3013"/></svg>';
+  var MARK = '<svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 L92 50 L50 92 L8 50 Z M50 8 L50 92 M8 50 L92 50" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/><circle cx="50" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="92" cy="50" r="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="92" r="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="8" cy="50" r="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="10" fill="#7B1E30"/></svg>';
 
   var ICON = {
     home: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
